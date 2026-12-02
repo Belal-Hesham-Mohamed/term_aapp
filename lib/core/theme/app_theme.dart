@@ -135,16 +135,33 @@ class AppTheme {
           textStyle: textTheme.labelLarge,
         ),
       ),
-      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      navigationBarTheme: NavigationBarThemeData(
+        height: 78,
         backgroundColor: AppColors.surface,
-        selectedItemColor: AppColors.primary,
-        unselectedItemColor: AppColors.secondaryText,
-        selectedLabelStyle: textTheme.labelSmall?.copyWith(
-          fontWeight: FontWeight.w700,
-        ),
-        unselectedLabelStyle: textTheme.labelSmall,
-        type: BottomNavigationBarType.fixed,
-        elevation: 8,
+        surfaceTintColor: Colors.transparent,
+        indicatorColor: AppColors.primaryContainer,
+        indicatorShape: const StadiumBorder(),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return (selected
+                  ? textTheme.labelSmall?.copyWith(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w700,
+                    )
+                  : textTheme.labelSmall?.copyWith(
+                      color: AppColors.secondaryText,
+                      fontWeight: FontWeight.w500,
+                    )) ??
+              const TextStyle();
+        }),
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return IconThemeData(
+            size: 23,
+            color: selected ? AppColors.primary : AppColors.secondaryText,
+          );
+        }),
+        elevation: 0,
       ),
     );
   }

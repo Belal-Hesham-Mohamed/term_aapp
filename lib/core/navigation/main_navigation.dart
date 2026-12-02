@@ -28,22 +28,30 @@ class _MainNavigationState extends State<MainNavigation> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final items = [
-      BottomNavigationBarItem(icon: const Icon(Icons.home), label: l10n.home),
-      BottomNavigationBarItem(
-        icon: const Icon(Icons.people),
+    final destinations = [
+      NavigationDestination(
+        icon: const Icon(Icons.home_outlined),
+        selectedIcon: const Icon(Icons.home_rounded),
+        label: l10n.home,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.people_outline),
+        selectedIcon: const Icon(Icons.people_rounded),
         label: l10n.students,
       ),
-      BottomNavigationBarItem(
-        icon: const Icon(Icons.group_work),
+      NavigationDestination(
+        icon: const Icon(Icons.groups_outlined),
+        selectedIcon: const Icon(Icons.groups_rounded),
         label: l10n.groups,
       ),
-      BottomNavigationBarItem(
-        icon: const Icon(Icons.event_note),
+      NavigationDestination(
+        icon: const Icon(Icons.event_note_outlined),
+        selectedIcon: const Icon(Icons.event_note_rounded),
         label: l10n.lessons,
       ),
-      BottomNavigationBarItem(
+      NavigationDestination(
         icon: const Icon(Icons.more_horiz),
+        selectedIcon: const Icon(Icons.more_horiz_rounded),
         label: l10n.more,
       ),
     ];
@@ -51,11 +59,12 @@ class _MainNavigationState extends State<MainNavigation> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: AppBackground(child: _pages[_currentIndex]),
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        currentIndex: _currentIndex,
-        onTap: (index) => setState(() => _currentIndex = index),
-        items: items,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _currentIndex,
+        onDestinationSelected: (index) => setState(() => _currentIndex = index),
+        destinations: destinations,
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        
       ),
     );
   }
